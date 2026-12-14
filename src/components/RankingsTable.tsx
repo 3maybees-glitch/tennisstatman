@@ -6,21 +6,29 @@ import { RankingsSourceBadge } from "./RankingsSourceBadge";
 export function RankingsTable({
   snapshot,
   limit,
+  offset = 0,
   showSource = false,
   fullPageLink,
 }: {
   snapshot: RankingsSnapshot;
   limit?: number;
+  offset?: number;
   showSource?: boolean;
   fullPageLink?: boolean;
 }) {
-  const entries = limit ? snapshot.entries.slice(0, limit) : snapshot.entries;
+  const entries = limit
+    ? snapshot.entries.slice(offset, offset + limit)
+    : snapshot.entries.slice(offset);
+  const tourLabel = snapshot.tour === "ATP" ? "Men's" : "Women's";
+  const rangeEnd = offset + entries.length;
   const title =
-    limit && limit < snapshot.entries.length
-      ? `${snapshot.tour === "ATP" ? "Men's" : "Women's"} Top ${limit}`
-      : snapshot.entries.length >= 100
-        ? `${snapshot.tour === "ATP" ? "Men's" : "Women's"} Top 100`
-        : `${snapshot.tour === "ATP" ? "Men's" : "Women's"} Singles Rankings`;
+    limit && offset + limit < snapshot.entries.length
+      ? `${tourLabel} ranks ${offset + 1}–${rangeEnd}`
+      : limit && limit < snapshot.entries.length && offset === 0
+        ? `${tourLabel} Top ${limit}`
+        : snapshot.entries.length >= 100 - offset
+          ? `${tourLabel} Top 100`
+          : `${tourLabel} Singles Rankings`;
 
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-navy-light">

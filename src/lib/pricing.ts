@@ -134,12 +134,12 @@ export function courtsideBillingAnswer(): string {
 
 export function pricingPageDescription(): string {
   if (LAUNCH_ACTIVE) {
-    return `TennisStatMan is free for every fan. ${launchOfferSentence()} Courtside unlocks unlimited comparisons, PULSE archives, alerts, and ITF-level scouting.`;
+    return "Free ATP and WTA stats for every fan. Courtside adds unlimited legend comparisons, PULSE archives, alerts, and ITF scouting—with launch pricing on checkout.";
   }
 
   const monthly = getPlan("monthly");
   const annual = getPlan("annual");
-  return `TennisStatMan is free for every fan. Courtside is ${monthly.price}/month or ${annual.price}/year and unlocks unlimited comparisons, PULSE archives, alerts, and ITF-level scouting.`;
+  return `Free ATP and WTA stats for every fan. Courtside is ${monthly.price}/month or ${annual.price}/year for unlimited comparisons, PULSE archives, alerts, and ITF scouting.`;
 }
 
 export function planOfferDescription(plan: PlanOption): string {

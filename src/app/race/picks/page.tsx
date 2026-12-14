@@ -3,12 +3,14 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { MascotExplainer } from "@/components/MascotExplainer";
 import { PicksGame } from "@/components/PicksGame";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Beat Stat Man — Weekly Picks",
   description:
     "Pick winners for the week's biggest ATP and WTA matches and see if you can out-predict Stat Man and his PULSE model.",
-};
+  path: "/race/picks",
+});
 
 export default function RacePicksPage() {
   return (

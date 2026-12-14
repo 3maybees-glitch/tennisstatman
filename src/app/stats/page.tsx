@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { MascotExplainer } from "@/components/MascotExplainer";
 import { StatFeatureCard } from "@/components/StatFeatureCard";
 import { upcomingStats } from "@/lib/data/mock-matches";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { FlaskConical } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Stats Lab",
   description:
     "Innovative tennis analytics metrics — momentum swings, clutch factor, mental resilience, and more.",
-};
+  path: "/stats",
+});
 
 export default function StatsPage() {
   const preview = upcomingStats.filter((s) => s.status === "preview");

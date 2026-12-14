@@ -3,14 +3,16 @@ import Link from "next/link";
 import { ArrowRight, Trophy } from "lucide-react";
 import { MascotExplainer } from "@/components/MascotExplainer";
 import { RaceChart } from "@/components/RaceChart";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 import { ATP_RACE_AS_OF } from "@/lib/data/race";
 import { SEASON_WRAP_HEADLINE } from "@/lib/promotions/off-season";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Race to the Finals",
   description: `${SEASON_WRAP_HEADLINE}. ATP year-end race standings as of ${ATP_RACE_AS_OF}, plus an illustrative WTA season sketch.`,
-};
+  path: "/race",
+});
 
 export default function RacePage() {
   return (

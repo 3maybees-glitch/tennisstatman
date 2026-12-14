@@ -3,13 +3,15 @@ import { MemberGate } from "@/components/MemberGate";
 import { ScoutingBoard } from "@/components/ScoutingBoard";
 import { StatManMascot } from "@/components/StatManMascot";
 import { UpgradeCTA } from "@/components/UpgradeCTA";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { Radar } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Scouting Reports — Challenger & ITF",
   description:
     "Courtside AI scouting reports and PULSE tracking for Challenger and ITF-level prospects — the players about to break into the top 100.",
-};
+  path: "/scouting",
+});
 
 export default function ScoutingPage() {
   return (

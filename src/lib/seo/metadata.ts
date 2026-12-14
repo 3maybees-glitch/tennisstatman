@@ -7,7 +7,32 @@ type PageMetadataInput = {
   path: string;
   keywords?: string[];
   noIndex?: boolean;
+  openGraphImagePath?: string;
 };
+
+export const DEFAULT_OG_IMAGE_PATH = "/opengraph-image";
+
+export const DEFAULT_OG_IMAGE = {
+  url: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
+  width: 1200,
+  height: 630,
+  alt: `${SITE_NAME} — Next-Gen Tennis Analytics`,
+};
+
+function socialImages(imagePath: string) {
+  const url = absoluteUrl(imagePath);
+  return {
+    openGraphImages: [
+      {
+        url,
+        width: 1200,
+        height: 630,
+        alt: DEFAULT_OG_IMAGE.alt,
+      },
+    ],
+    twitterImages: [url],
+  };
+}
 
 export function buildPageMetadata({
   title,
@@ -15,9 +40,11 @@ export function buildPageMetadata({
   path,
   keywords = SITE_KEYWORDS,
   noIndex = false,
+  openGraphImagePath = DEFAULT_OG_IMAGE_PATH,
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(path);
   const ogTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  const { openGraphImages, twitterImages } = socialImages(openGraphImagePath);
 
   return {
     // Root `app/page.tsx` shares a segment with the root layout, so the layout
@@ -37,6 +64,7 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       locale: "en_US",
       type: "website",
+      images: openGraphImages,
     },
     twitter: {
       card: "summary_large_image",
@@ -44,6 +72,7 @@ export function buildPageMetadata({
       description,
       site: "@TennisStatMan",
       creator: "@TennisStatMan",
+      images: twitterImages,
     },
   };
 }
