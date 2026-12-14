@@ -4,7 +4,7 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.tennisstatman.com";
 
 export const SITE_DESCRIPTION =
-  "Tennis stats with a face. Player cards with skill grades, the PULSE form score, legend comparisons, a world map of tennis, and the master calendar from Grand Slams to ITF.";
+  "Tennis stats with a face: player cards, PULSE form scores, legend comparisons, a world map, and the tour calendar from Slams to ITF.";
 
 export const SITE_KEYWORDS = [
   "tennis stats",

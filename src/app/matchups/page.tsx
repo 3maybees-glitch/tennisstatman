@@ -3,13 +3,15 @@ import { MatchupProjector } from "@/components/MatchupProjector";
 import { MemberGate } from "@/components/MemberGate";
 import { StatManMascot } from "@/components/StatManMascot";
 import { UpgradeCTA } from "@/components/UpgradeCTA";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { Swords } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Matchup Projections",
   description:
     "Project any player vs any player. Courtside's model blends skill grades and current PULSE into a win probability, skill overlay, and edge breakdown.",
-};
+  path: "/matchups",
+});
 
 export default function MatchupsPage() {
   return (

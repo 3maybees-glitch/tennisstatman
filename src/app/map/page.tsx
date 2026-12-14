@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { MascotExplainer } from "@/components/MascotExplainer";
 import { WorldMap } from "@/components/WorldMap";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { Globe2 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "World of Tennis Map",
   description:
     "An interactive world map of professional tennis — every tournament from the Grand Slams to the ITF, plus where the world's best players come from.",
-};
+  path: "/map",
+});
 
 export default function MapPage() {
   return (

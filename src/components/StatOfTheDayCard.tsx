@@ -29,8 +29,28 @@ function xIntentUrl(stat: DailyStat) {
   return `https://x.com/intent/tweet?${params.toString()}`;
 }
 
-function imageHref(tour: DailyStat["tour"]) {
+function imageDownloadUrl(tour: DailyStat["tour"]) {
   return `/api/stat-of-the-day/${tour.toLowerCase()}`;
+}
+
+async function downloadStatImage(tour: DailyStat["tour"]) {
+  const response = await fetch(imageDownloadUrl(tour));
+  if (!response.ok) return;
+  const blob = await response.blob();
+  const disposition = response.headers.get("Content-Disposition");
+  const filenameMatch = disposition?.match(/filename="([^"]+)"/);
+  const filename =
+    filenameMatch?.[1] ??
+    (tour === "ATP"
+      ? "tennisstatman-mens-stat-of-the-day.png"
+      : "tennisstatman-womens-stat-of-the-day.png");
+  const objectUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = objectUrl;
+  anchor.download = filename;
+  anchor.rel = "nofollow noopener";
+  anchor.click();
+  URL.revokeObjectURL(objectUrl);
 }
 
 export function StatOfTheDayCard({ stat }: Props) {
@@ -97,14 +117,14 @@ export function StatOfTheDayCard({ stat }: Props) {
       </div>
 
       <div className="flex w-full max-w-[360px] flex-wrap items-center justify-center gap-2">
-        <a
-          href={imageHref(stat.tour)}
-          download
+        <button
+          type="button"
+          onClick={() => void downloadStatImage(stat.tour)}
           className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium transition-colors hover:bg-white/10"
         >
           <Download size={14} />
           Download for X
-        </a>
+        </button>
         <a
           href={xIntentUrl(stat)}
           target="_blank"

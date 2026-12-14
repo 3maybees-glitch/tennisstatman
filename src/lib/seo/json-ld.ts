@@ -124,6 +124,26 @@ export function breadcrumbJsonLd(
   };
 }
 
+export function itemListJsonLd({
+  name,
+  items,
+}: {
+  name: string;
+  items: { name: string; path: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
+  };
+}
+
 export function productJsonLd() {
   return {
     "@context": "https://schema.org",

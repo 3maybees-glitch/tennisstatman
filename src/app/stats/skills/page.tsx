@@ -6,6 +6,7 @@ import { StatManMascot } from "@/components/StatManMascot";
 import { SKILL_ORDER, type SkillKey } from "@/lib/data/grades";
 import { getFullRoster } from "@/lib/data/roster";
 import { topBySkill } from "@/lib/data/skill-leaderboards";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 function buildLeaderboardData(roster: Awaited<ReturnType<typeof getFullRoster>>) {
   const buildTour = (tour: "ATP" | "WTA") =>
@@ -16,11 +17,12 @@ function buildLeaderboardData(roster: Awaited<ReturnType<typeof getFullRoster>>)
   return { ATP: buildTour("ATP"), WTA: buildTour("WTA") };
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Skill Leaderboards — Serve, Forehand, Backhand & More",
   description:
     "Top 10 ATP and WTA players in every skill category — serve, forehand, backhand, net play, and movement. A Courtside exclusive.",
-};
+  path: "/stats/skills",
+});
 
 export default async function SkillLeaderboardsPage() {
   const roster = await getFullRoster();

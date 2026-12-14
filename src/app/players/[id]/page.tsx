@@ -42,6 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${player.name} — Player Card`,
     description: `${player.tour} #${player.rank} ${player.name}: PULSE ${pulse}, skill grades for serve/forehand/backhand/net play/movement, and Stat Man's scouting verdict.`,
     path: `/players/${player.id}`,
+    openGraphImagePath: `/players/${player.id}/opengraph-image`,
     keywords: [
       player.name,
       `${player.tour} player stats`,

@@ -3,13 +3,15 @@ import { MemberGate } from "@/components/MemberGate";
 import { StatLab } from "@/components/StatLab";
 import { StatManMascot } from "@/components/StatManMascot";
 import { UpgradeCTA } from "@/components/UpgradeCTA";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { SlidersHorizontal } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Stat Lab — Custom Ratings",
   description:
     "Build your own player rating. Weight serve, forehand, backhand, net play, movement, and PULSE, re-rank every player, and download the data.",
-};
+  path: "/stats/lab",
+});
 
 export default function StatLabPage() {
   return (

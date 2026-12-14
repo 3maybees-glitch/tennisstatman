@@ -3,23 +3,44 @@ import Link from "next/link";
 import { MascotExplainer } from "@/components/MascotExplainer";
 import { RankingsTable } from "@/components/RankingsTable";
 import { MatchCard } from "@/components/MatchCard";
+import { JsonLd } from "@/components/JsonLd";
 import { featuredMatches } from "@/lib/data/mock-matches";
+import { slugify } from "@/lib/data/generated-players";
 import { fetchTourRankings } from "@/lib/rankings";
+import { breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "WTA Women's Tour",
   description:
     "WTA women's tennis analytics, rankings, and innovative match stats from TennisStatMan.",
-};
+  path: "/wta",
+});
 
 export const revalidate = 3600;
 
 export default async function WtaPage() {
   const wtaMatches = featuredMatches.filter((m) => m.tour === "WTA");
   const wtaRankings = await fetchTourRankings("WTA");
+  const rankingItems = wtaRankings.entries.slice(0, 20).map((entry) => ({
+    name: `WTA #${entry.rank} ${entry.name}`,
+    path: `/players/${slugify(entry.name)}`,
+  }));
 
   return (
     <div className="court-pattern">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "WTA", path: "/wta" },
+          ]),
+          itemListJsonLd({
+            name: "WTA women's singles rankings",
+            items: rankingItems,
+          }),
+        ]}
+      />
       <section className="border-b border-white/5 bg-navy-light/40">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-8 px-6 py-16">
           <div className="max-w-2xl">

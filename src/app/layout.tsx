@@ -38,11 +38,9 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   category: "sports",
-  alternates: { canonical: SITE_URL },
   openGraph: {
     title: `${SITE_NAME} | Next-Gen Tennis Analytics`,
     description: SITE_DESCRIPTION,
-    url: SITE_URL,
     siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
