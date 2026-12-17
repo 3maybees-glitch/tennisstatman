@@ -15,6 +15,11 @@ import type { Player } from "./players";
  * PULSE history, and verdict are stable across builds and reloads.
  */
 
+/** Verified ages when the rankings feed omits birth date (tour:player-slug). */
+export const VERIFIED_PLAYER_AGES: Record<string, number> = {
+  "WTA:maja-chwalinska": 25,
+};
+
 export function slugify(name: string): string {
   return name
     .normalize("NFD")
@@ -256,7 +261,10 @@ export function buildPlayerFromRanking(entry: RankingEntry, tour: Tour): Player 
     country: entry.country,
     countryName,
     origin: { city: countryName, lat: 0, lon: 0 },
-    age: entry.age ?? Math.round(20 + rng() * 14),
+    age:
+      VERIFIED_PLAYER_AGES[`${tour}:${slug}`] ??
+      entry.age ??
+      Math.round(20 + rng() * 14),
     hand: rng() < 0.12 ? "L" : "R",
     rank: entry.rank,
     points: entry.points,
