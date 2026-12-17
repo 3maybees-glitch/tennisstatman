@@ -147,17 +147,17 @@ export const upcomingStats = [
 
 export const tourRankings = {
   atp: [
-    { rank: 1, name: "Jannik Sinner", country: "ITA", points: 11330, change: 0 },
-    { rank: 2, name: "Carlos Alcaraz", country: "ESP", points: 7010, change: 0 },
-    { rank: 3, name: "Alexander Zverev", country: "GER", points: 5930, change: 1 },
-    { rank: 4, name: "Novak Djokovic", country: "SRB", points: 5560, change: -1 },
-    { rank: 5, name: "Taylor Fritz", country: "USA", points: 4675, change: 0 },
+    { rank: 1, name: "Alexander Zverev", country: "GER", points: 10350, change: 0 },
+    { rank: 2, name: "Jannik Sinner", country: "ITA", points: 7950, change: 0 },
+    { rank: 3, name: "Carlos Alcaraz", country: "ESP", points: 7600, change: 0 },
+    { rank: 4, name: "Ben Shelton", country: "USA", points: 5570, change: 0 },
+    { rank: 5, name: "Daniil Medvedev", country: "RUS", points: 4220, change: 0 },
   ],
   wta: [
-    { rank: 1, name: "Aryna Sabalenka", country: "BLR", points: 9780, change: 0 },
-    { rank: 2, name: "Iga Swiatek", country: "POL", points: 8195, change: 0 },
-    { rank: 3, name: "Coco Gauff", country: "USA", points: 6580, change: 0 },
-    { rank: 4, name: "Jessica Pegula", country: "USA", points: 5345, change: 0 },
-    { rank: 5, name: "Elena Rybakina", country: "KAZ", points: 4865, change: 1 },
+    { rank: 1, name: "Elena Rybakina", country: "KAZ", points: 8099, change: 0 },
+    { rank: 2, name: "Mirra Andreeva", country: "RUS", points: 7806, change: 0 },
+    { rank: 3, name: "Aryna Sabalenka", country: "BLR", points: 6685, change: 0 },
+    { rank: 4, name: "Coco Gauff", country: "USA", points: 6163, change: 0 },
+    { rank: 5, name: "Jessica Pegula", country: "USA", points: 6160, change: 0 },
   ],
 };

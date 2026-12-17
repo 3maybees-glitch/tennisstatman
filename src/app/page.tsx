@@ -15,7 +15,7 @@ import { StatFeatureCard } from "@/components/StatFeatureCard";
 import { StatOfTheDayCard } from "@/components/StatOfTheDayCard";
 import { XTimeline } from "@/components/XTimeline";
 import { featuredMatches, upcomingStats } from "@/lib/data/mock-matches";
-import { players } from "@/lib/data/players";
+import { getFullRoster } from "@/lib/data/roster";
 import { getFeaturedXPostUrls } from "@/lib/data/x-posts";
 import {
   getMenStatOfTheDay,
@@ -148,14 +148,24 @@ const exploreLinks = [
   },
 ];
 
+const FEATURED_PLAYER_IDS = [
+  "jannik-sinner",
+  "carlos-alcaraz",
+  "aryna-sabalenka",
+  "iga-swiatek",
+] as const;
+
 export default async function HomePage() {
-  const { atp, wta } = await fetchAllRankings();
+  const [{ atp, wta }, roster] = await Promise.all([
+    fetchAllRankings(),
+    getFullRoster(),
+  ]);
   const menStat = getMenStatOfTheDay();
   const womenStat = getWomenStatOfTheDay();
   const xEmbeds = await fetchFeaturedXOEmbeds(getFeaturedXPostUrls());
-  const featuredPlayers = players.slice(0, 2).concat(
-    players.filter((p) => p.tour === "WTA").slice(0, 2),
-  );
+  const featuredPlayers = FEATURED_PLAYER_IDS.map((id) =>
+    roster.find((p) => p.id === id),
+  ).filter((p): p is NonNullable<typeof p> => p != null);
   const rankingsUpdatedAt = latestRankingsUpdatedAt([atp, wta]);
   const rankingsNote = rankingsRefreshFootnote(rankingsUpdatedAt);
   const offSeason = isOffSeasonActive();

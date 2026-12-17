@@ -14,6 +14,15 @@ function isLiveSnapshot(snapshot: RankingsSnapshot): boolean {
  * official data is unavailable or incomplete (mainly WTA top 100).
  */
 export async function fetchTourRankings(tour: Tour): Promise<RankingsSnapshot> {
+  // README: when configured, Tennis API is the primary ATP source (official API
+  // is often blocked on serverless/build IPs).
+  if (tour === "ATP" && isTennisApiConfigured()) {
+    const tennisApiAtp = await fetchTennisApiRankings(tour, RANKINGS_TOP_COUNT);
+    if (isLiveSnapshot(tennisApiAtp)) {
+      return tennisApiAtp;
+    }
+  }
+
   const official =
     tour === "ATP" ? await fetchAtpRankings() : await fetchWtaRankings();
 
