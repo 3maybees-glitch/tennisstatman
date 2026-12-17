@@ -427,7 +427,7 @@ const playerDrafts: PlayerDraft[] = [
     origin: { city: "New York, USA", lat: 40.71, lon: -74.01 },
     age: 29,
     hand: "R",
-    rank: 56,
+    rank: 55,
     points: 1076,
     playstyle: "Aggressive baseline glider",
     skills: { serve: 85, forehand: 90, backhand: 84, netPlay: 74, movement: 88 },

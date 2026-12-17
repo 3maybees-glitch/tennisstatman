@@ -1,5 +1,5 @@
 import { fetchAllRankings } from "@/lib/rankings";
-import type { RankingEntry } from "@/lib/rankings/types";
+import type { RankingEntry, RankingsSnapshot } from "@/lib/rankings/types";
 import { buildPlayerFromRanking, slugify } from "./generated-players";
 import { players as curatedPlayers, type Player } from "./players";
 
@@ -34,7 +34,14 @@ function resolveCuratedForEntry(
   return aliased?.tour === tour ? aliased : undefined;
 }
 
-function withLiveRank(curated: Player, entry: RankingEntry): Player {
+function withLiveRank(
+  curated: Player,
+  entry: RankingEntry,
+  snapshot: RankingsSnapshot,
+): Player {
+  if (snapshot.source === "fallback") {
+    return curated;
+  }
   return { ...curated, rank: entry.rank, points: entry.points };
 }
 
@@ -67,7 +74,7 @@ export async function getFullRoster(): Promise<Player[]> {
       );
       if (curated) {
         seen.add(curatedRosterKey(curated));
-        roster.push(withLiveRank(curated, entry));
+        roster.push(withLiveRank(curated, entry, snapshot));
       } else {
         roster.push(buildPlayerFromRanking(entry, snapshot.tour));
       }

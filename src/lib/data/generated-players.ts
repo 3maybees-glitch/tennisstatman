@@ -254,6 +254,11 @@ export function buildPlayerFromRanking(entry: RankingEntry, tour: Tour): Player 
     pulseHistory[pulseHistory.length - 1] >=
     pulseHistory[Math.max(0, pulseHistory.length - 5)];
 
+  const randomAge = Math.round(20 + rng() * 14);
+  const age =
+    VERIFIED_PLAYER_AGES[`${tour}:${slug}`] ?? entry.age ?? randomAge;
+  const hand = rng() < 0.12 ? "L" : "R";
+
   return {
     id: slug,
     name: entry.name,
@@ -261,11 +266,8 @@ export function buildPlayerFromRanking(entry: RankingEntry, tour: Tour): Player 
     country: entry.country,
     countryName,
     origin: { city: countryName, lat: 0, lon: 0 },
-    age:
-      VERIFIED_PLAYER_AGES[`${tour}:${slug}`] ??
-      entry.age ??
-      Math.round(20 + rng() * 14),
-    hand: rng() < 0.12 ? "L" : "R",
+    age,
+    hand,
     rank: entry.rank,
     points: entry.points,
     playstyle,
