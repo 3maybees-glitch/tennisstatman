@@ -12,6 +12,7 @@ type Props = {
   isMember: boolean;
   plan: CourtsidePlan | null;
   preview?: boolean;
+  previewHref?: string;
 };
 
 export function MatchPointAccessPanel({
@@ -19,6 +20,7 @@ export function MatchPointAccessPanel({
   isMember,
   plan,
   preview = false,
+  previewHref,
 }: Props) {
   const [working, setWorking] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -50,24 +52,36 @@ export function MatchPointAccessPanel({
     }
   }
 
+  const previewLink = previewHref ? (
+    <a
+      href={previewHref}
+      className="text-sm font-medium text-gold hover:text-gold-light"
+    >
+      Preview sample pages
+    </a>
+  ) : null;
+
   if (complimentary) {
     return (
       <div>
-        <button
-          type="button"
-          onClick={() => void handleMemberDownload()}
-          disabled={working}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-semibold text-navy transition-colors hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-70"
-        >
-          {working ? (
-            <Loader2 size={16} className="animate-spin" />
-          ) : (
-            <Download size={16} />
-          )}
-          {working
-            ? "Preparing your download…"
-            : "Download free with Courtside"}
-        </button>
+        <div className="flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onClick={() => void handleMemberDownload()}
+            disabled={working}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-semibold text-navy transition-colors hover:bg-gold-light disabled:cursor-not-allowed disabled:opacity-70"
+          >
+            {working ? (
+              <Loader2 size={16} className="animate-spin" />
+            ) : (
+              <Download size={16} />
+            )}
+            {working
+              ? "Preparing your download…"
+              : "Download free with Courtside"}
+          </button>
+          {previewLink}
+        </div>
         <p className="mt-3 text-sm text-court-light">
           Included with your{" "}
           {plan === "lifetime"
@@ -88,10 +102,13 @@ export function MatchPointAccessPanel({
 
   return (
     <div>
-      <GuideCheckoutButton
-        edition="match-point-2027"
-        label={`Buy the dossier · ${MATCH_POINT_2027_PRICE_LABEL}`}
-      />
+      <div className="flex flex-wrap items-center gap-4">
+        <GuideCheckoutButton
+          edition="match-point-2027"
+          label={`Buy the dossier · ${MATCH_POINT_2027_PRICE_LABEL}`}
+        />
+        {previewLink}
+      </div>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
         {monthlyMember
           ? "Monthly Courtside does not include this dossier. Upgrade to Courtside Annual or Lifetime and Match Point 2027 is free."

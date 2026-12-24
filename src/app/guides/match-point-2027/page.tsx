@@ -124,19 +124,14 @@ export default async function MatchPoint2027GuidePage({
               {edition.snapshotNote} Instant PDF after checkout — or immediately
               for eligible Courtside members.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8">
               <MatchPointAccessPanel
                 complimentary={entitlement.complimentary}
                 isMember={entitlement.isMember}
                 plan={entitlement.plan}
                 preview={entitlement.preview}
+                previewHref="#preview"
               />
-              <a
-                href="#preview"
-                className="text-sm font-medium text-gold hover:text-gold-light"
-              >
-                Preview sample pages
-              </a>
             </div>
             {params.canceled === "1" ? (
               <p className="mt-4 text-sm text-amber-200">
