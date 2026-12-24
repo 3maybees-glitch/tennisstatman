@@ -1,11 +1,15 @@
-import { readFile, stat } from "node:fs/promises";
 import { NextResponse } from "next/server";
 import {
-  getGuideDownloadFilename,
-  getGuidePdfPath,
-  verifyGuideDownloadToken,
-} from "@/lib/guides/download-token";
-import { getStripe, PLAYER_GUIDE_PRODUCT } from "@/lib/stripe";
+  PLAYER_GUIDE_PRODUCT,
+  resolveGuideEditionId,
+} from "@/lib/guides/catalog";
+import { verifyGuideDownloadToken } from "@/lib/guides/download-token";
+import { customerHasComplimentaryGuideAccess } from "@/lib/guides/entitlement";
+import {
+  guideDownloadErrorResponse,
+  serveGuidePdf,
+} from "@/lib/guides/serve-pdf";
+import { getStripe } from "@/lib/stripe";
 
 export const runtime = "nodejs";
 
@@ -24,13 +28,44 @@ export async function GET(request: Request) {
   }
 
   try {
+    if (payload.access === "membership") {
+      if (!payload.customerId) {
+        return NextResponse.json(
+          { error: "Membership download could not be verified." },
+          { status: 403 },
+        );
+      }
+
+      const allowed = await customerHasComplimentaryGuideAccess(
+        payload.customerId,
+        payload.editionId,
+      );
+      if (!allowed) {
+        return NextResponse.json(
+          { error: "Courtside Annual or Lifetime membership is required." },
+          { status: 403 },
+        );
+      }
+
+      return await serveGuidePdf(payload.editionId);
+    }
+
+    if (!payload.sessionId) {
+      return NextResponse.json(
+        { error: "Purchase could not be verified." },
+        { status: 403 },
+      );
+    }
+
     const stripe = getStripe();
     const session = await stripe.checkout.sessions.retrieve(payload.sessionId);
+    const sessionEdition = resolveGuideEditionId(session.metadata?.edition);
 
     if (
       session.status !== "complete" ||
       session.payment_status !== "paid" ||
-      session.metadata?.product !== PLAYER_GUIDE_PRODUCT
+      session.metadata?.product !== PLAYER_GUIDE_PRODUCT ||
+      sessionEdition !== payload.editionId
     ) {
       return NextResponse.json(
         { error: "Purchase could not be verified." },
@@ -38,24 +73,8 @@ export async function GET(request: Request) {
       );
     }
 
-    const pdfPath = getGuidePdfPath();
-    await stat(pdfPath);
-    const file = await readFile(pdfPath);
-    const body = new Uint8Array(file);
-
-    return new NextResponse(body, {
-      status: 200,
-      headers: {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="${getGuideDownloadFilename()}"`,
-        "Content-Length": String(body.byteLength),
-        "Cache-Control": "no-store",
-      },
-    });
+    return await serveGuidePdf(payload.editionId);
   } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "Unable to download guide.";
-    const status = message.includes("ENOENT") ? 404 : 500;
-    return NextResponse.json({ error: message }, { status });
+    return guideDownloadErrorResponse(error);
   }
 }

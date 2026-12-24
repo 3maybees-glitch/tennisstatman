@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   Bell,
+  BookOpen,
   CreditCard,
   Eye,
   Loader2,
@@ -81,6 +82,8 @@ export function CourtsideHub({ roster }: { roster: Player[] }) {
   const subscribed = searchParams.get("subscribed") === "1";
   const renewalDate = formatRenewalDate(currentPeriodEnd);
   const isLifetime = plan === "lifetime";
+  const dossierIncluded =
+    plan === "annual" || plan === "launch_annual" || plan === "lifetime";
 
   useEffect(() => {
     if (subscribed) {
@@ -175,6 +178,30 @@ export function CourtsideHub({ roster }: { roster: Player[] }) {
             <p className="mt-3 text-sm text-muted">{f.desc}</p>
           </Link>
         ))}
+      </div>
+
+      <div className="mt-8 rounded-2xl border border-gold/30 bg-navy-light p-6">
+        <div className="flex items-start gap-3">
+          <div className="rounded-xl bg-gold/15 p-2.5 text-gold">
+            <BookOpen size={20} />
+          </div>
+          <div>
+            <h3 className="font-semibold text-white">Match Point 2027</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {dossierIncluded
+                ? "Your Annual or Lifetime Courtside membership includes the 92-page Tour Dossier free."
+                : "Monthly Courtside does not include the Tour Dossier. Buy the $9.99 PDF, or upgrade to Annual or Lifetime for a free download."}
+            </p>
+            <Link
+              href="/guides/match-point-2027"
+              className="mt-4 inline-flex text-sm font-medium text-gold hover:text-gold-light"
+            >
+              {dossierIncluded
+                ? "Download Match Point 2027"
+                : "View Match Point 2027"}
+            </Link>
+          </div>
+        </div>
       </div>
 
       <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-white/10 bg-navy-light p-6 sm:flex-row sm:items-center sm:justify-between">

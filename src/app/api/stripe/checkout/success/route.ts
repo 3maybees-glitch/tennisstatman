@@ -3,12 +3,16 @@ import {
   COURTSIDE_CUSTOMER_COOKIE,
   courtsideCustomerCookieOptions,
 } from "@/lib/courtside-session";
+import {
+  getGuideCatalogEntry,
+  PLAYER_GUIDE_PRODUCT,
+  resolveGuideEditionId,
+} from "@/lib/guides/catalog";
 import { createGuideDownloadToken } from "@/lib/guides/download-token";
 import {
   getSiteUrl,
   getStripe,
   grantLifetimeAccess,
-  PLAYER_GUIDE_PRODUCT,
 } from "@/lib/stripe";
 
 export async function GET(request: Request) {
@@ -34,14 +38,17 @@ export async function GET(request: Request) {
     const product = session.metadata?.product;
 
     if (product === PLAYER_GUIDE_PRODUCT) {
+      const editionId = resolveGuideEditionId(session.metadata?.edition);
+      const edition = getGuideCatalogEntry(editionId);
+
       if (session.payment_status !== "paid") {
         return NextResponse.redirect(
-          `${siteUrl}/guides/summer-2026?error=payment-incomplete`,
+          `${siteUrl}${edition.productPath}?error=payment-incomplete`,
         );
       }
-      const token = createGuideDownloadToken(sessionId);
+      const token = createGuideDownloadToken(sessionId, editionId);
       return NextResponse.redirect(
-        `${siteUrl}/guides/summer-2026/success?token=${encodeURIComponent(token)}`,
+        `${siteUrl}${edition.successPath}?token=${encodeURIComponent(token)}`,
       );
     }
 

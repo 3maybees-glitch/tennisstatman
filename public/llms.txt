@@ -25,6 +25,8 @@ https://www.tennisstatman.com
 - Weekly picks: /race/picks
 - Pricing: /pricing
 - Courtside hub: /courtside
+- Summer 2026 Player Guide: /guides/summer-2026
+- Match Point 2027 Tour Dossier: /guides/match-point-2027
 
 ## Proprietary metrics
 
@@ -60,6 +62,8 @@ Compares a current player's skill profile against all-time greats and returns a 
 
 - Fan tier: free forever
 - Courtside (Stripe): launch offer $1.99 first month then $6.99/mo, $39/yr launch (reg. $59), $149 lifetime (reg. $199); see /pricing
+- Summer 2026 Player Guide: $4.99 PDF at /guides/summer-2026
+- Match Point 2027 Tour Dossier: $9.99 PDF at /guides/match-point-2027; free with Courtside Annual, Launch Annual, and Lifetime
 
 ## Contact
 

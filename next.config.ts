@@ -25,6 +25,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  outputFileTracingIncludes: {
+    "/api/guides/download": ["./content/guides/**/*"],
+  },
   async redirects() {
     return [
       {

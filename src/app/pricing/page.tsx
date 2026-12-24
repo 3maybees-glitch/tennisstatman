@@ -47,6 +47,7 @@ const courtsideFeatures = [
   "Graded picks history and season leaderboard",
   "Skill category leaderboards — top 10 bar charts & tables per stroke",
   "Ad-free, and early access to new Stat Lab metrics",
+  "Match Point 2027 Tour Dossier included free with Annual and Lifetime",
 ];
 
 export default function PricingPage() {
@@ -182,6 +183,36 @@ export default function PricingPage() {
           Courtside is billed through Stripe. Use the same browser after checkout
           so your membership cookie can unlock member features.
         </p>
+
+        <div className="mt-12 rounded-2xl border border-gold/30 bg-navy-light/70 p-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+            Digital guidebook
+          </p>
+          <h2 className="mt-3 text-2xl font-bold text-white">
+            Match Point 2027: The TennisStatMan Tour Dossier
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+            A 92-page PDF with 2027 ATP and WTA calendars, 74 player dossiers,
+            verified 2026 stats, PULSE ratings, and editorial Grand Slam picks.
+            Buy it standalone for $9.99, or download it free with Courtside
+            Annual, Launch Annual, or Lifetime. Monthly Courtside does not
+            include the dossier.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <Link
+              href="/guides/match-point-2027"
+              className="inline-flex rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-navy hover:bg-gold-light"
+            >
+              View Match Point 2027
+            </Link>
+            <Link
+              href="/guides/summer-2026"
+              className="text-sm text-gold hover:text-gold-light"
+            >
+              Summer 2026 Player Guide · $4.99
+            </Link>
+          </div>
+        </div>
       </section>
 
       <FaqSection faqs={PRICING_FAQS} />
