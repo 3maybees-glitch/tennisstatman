@@ -52,6 +52,14 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/guides/match-point-2027"
+                  className="hover:text-foreground"
+                >
+                  Match Point 2027
+                </Link>
+              </li>
+              <li>
                 <Link href="/calendar" className="hover:text-foreground">
                   Master Calendar
                 </Link>

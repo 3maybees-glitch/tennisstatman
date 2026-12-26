@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BookOpen, Radar, Sparkles, Users } from "lucide-react";
 import { GuideCheckoutButton } from "@/components/GuideCheckoutButton";
 import { GuidePlayerPreview } from "@/components/GuidePlayerPreview";
@@ -134,10 +135,16 @@ export default async function Summer2026GuidePage({ searchParams }: PageProps) {
             </p>
           </div>
           <GuidePlayerPreview player={featured} />
-          <div className="mt-10 flex justify-center">
+          <div className="mt-10 flex flex-col items-center gap-4">
             <GuideCheckoutButton
               label={`Download the full guide · ${GUIDE_PRICE_LABEL}`}
             />
+            <Link
+              href="/guides/match-point-2027"
+              className="text-sm text-gold hover:text-gold-light"
+            >
+              New: Match Point 2027 Tour Dossier
+            </Link>
           </div>
         </div>
       </section>

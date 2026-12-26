@@ -18,6 +18,7 @@ const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[numb
   { path: "/race", changeFrequency: "daily", priority: 0.8 },
   { path: "/race/picks", changeFrequency: "weekly", priority: 0.75 },
   { path: "/guides/summer-2026", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/guides/match-point-2027", changeFrequency: "monthly", priority: 0.85 },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.7 },
   { path: "/courtside", changeFrequency: "weekly", priority: 0.65 },
   { path: "/matchups", changeFrequency: "weekly", priority: 0.65 },

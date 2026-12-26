@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Terms of Use",
   description:
-    "Terms for using TennisStatMan, Courtside membership, and the Player Guide.",
+    "Terms for using TennisStatMan, Courtside membership, and TennisStatMan digital guides.",
   path: "/terms",
 });
 
@@ -14,7 +14,7 @@ export default function TermsPage() {
     <div className="court-pattern">
       <article className="mx-auto max-w-3xl px-6 py-16">
         <h1 className="text-4xl font-bold">Terms of Use</h1>
-        <p className="mt-4 text-muted">Last updated November 25, 2026</p>
+        <p className="mt-4 text-muted">Last updated December 24, 2026</p>
 
         <div className="mt-10 space-y-8 text-base leading-relaxed text-foreground/90">
           <section>
@@ -47,10 +47,13 @@ export default function TermsPage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold text-gold-light">Player Guide</h2>
+            <h2 className="text-xl font-semibold text-gold-light">Digital guides</h2>
             <p className="mt-3 text-muted">
-              The Summer 2026 Player Guide is a digital PDF. Your license is personal;
-              don&apos;t resell or redistribute the file.
+              The Summer 2026 Player Guide and Match Point 2027 Tour Dossier are
+              digital PDFs. Your license is personal; don&apos;t resell or
+              redistribute the files. Match Point 2027 is included free with
+              Courtside Annual, Launch Annual, and Lifetime. Monthly Courtside
+              does not include that dossier.
             </p>
           </section>
 
