@@ -14,7 +14,7 @@ export default function TermsPage() {
     <div className="court-pattern">
       <article className="mx-auto max-w-3xl px-6 py-16">
         <h1 className="text-4xl font-bold">Terms of Use</h1>
-        <p className="mt-4 text-muted">Last updated December 24, 2026</p>
+        <p className="mt-4 text-muted">Last updated December 27, 2026</p>
 
         <div className="mt-10 space-y-8 text-base leading-relaxed text-foreground/90">
           <section>
@@ -54,6 +54,21 @@ export default function TermsPage() {
               redistribute the files. Match Point 2027 is included free with
               Courtside Annual, Launch Annual, and Lifetime. Monthly Courtside
               does not include that dossier.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold text-gold-light">
+              Amazon Associates
+            </h2>
+            <p className="mt-3 text-muted">
+              TennisStatMan participates in the Amazon Services LLC Associates
+              Program, an affiliate advertising program designed to provide a
+              means for sites to earn advertising fees by advertising and linking
+              to Amazon.com. As an Amazon Associate I earn from qualifying
+              purchases. Gear links are Amazon search results, not endorsements
+              of a specific player&apos;s equipment, and TennisStatMan is not
+              affiliated with Amazon beyond that program.
             </p>
           </section>
 

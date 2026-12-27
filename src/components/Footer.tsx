@@ -74,6 +74,11 @@ export function Footer() {
                   Beat Stat Man
                 </Link>
               </li>
+              <li>
+                <Link href="/gear" className="hover:text-foreground">
+                  Tennis Gear
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
@@ -145,7 +150,8 @@ export function Footer() {
           © {new Date().getFullYear()} TennisStatMan. Not affiliated with ATP,
           WTA, or ITF. Rankings are sourced from official tour feeds and updated
           periodically (not in real time). Player scouting grades and proprietary
-          metrics are editorial analytics.{" "}
+          metrics are editorial analytics. As an Amazon Associate I earn from
+          qualifying purchases.{" "}
           <Link href="/privacy" className="hover:text-foreground">
             Privacy
           </Link>
