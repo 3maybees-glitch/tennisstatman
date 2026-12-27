@@ -82,6 +82,13 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Impact.com checks for a `value` attribute; React types only list `content`. */}
+        <meta
+          name="impact-site-verification"
+          {...{ value: "70043c7b-36c0-4dcb-803d-e9dee6dda6fa" }}
+        />
+      </head>
       <body className="flex min-h-full flex-col">
         <JsonLd data={[webSiteJsonLd(), organizationJsonLd()]} />
         <Navbar />
