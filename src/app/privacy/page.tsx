@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <div className="court-pattern">
       <article className="mx-auto max-w-3xl px-6 py-16">
         <h1 className="text-4xl font-bold">Privacy Policy</h1>
-        <p className="mt-4 text-muted">Last updated November 25, 2026</p>
+        <p className="mt-4 text-muted">Last updated December 27, 2026</p>
 
         <div className="mt-10 space-y-8 text-base leading-relaxed text-foreground/90">
           <section>
@@ -61,6 +61,20 @@ export default function PrivacyPage() {
             <p className="mt-3 text-muted">
               Payments and billing are handled by Stripe. We do not store full card
               numbers. Stripe&apos;s privacy policy applies to payment data.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-semibold text-gold-light">
+              Amazon Associates
+            </h2>
+            <p className="mt-3 text-muted">
+              TennisStatMan participates in the Amazon Services LLC Associates
+              Program, an affiliate advertising program designed to provide a
+              means for sites to earn advertising fees by advertising and linking
+              to Amazon.com. As an Amazon Associate I earn from qualifying
+              purchases. Clicking an Amazon link may take you to Amazon, where
+              Amazon&apos;s own privacy policy applies.
             </p>
           </section>
 

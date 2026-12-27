@@ -9,6 +9,7 @@ import { PulseArchivePanel } from "@/components/PulseArchivePanel";
 import { PulseHistoryChart } from "@/components/PulseHistoryChart";
 import { SkillRadar } from "@/components/SkillRadar";
 import { StatManMascot } from "@/components/StatManMascot";
+import { TennisGearCard } from "@/components/TennisGearCard";
 import { UpgradeCTA } from "@/components/UpgradeCTA";
 import { WatchButton } from "@/components/WatchButton";
 import {
@@ -265,6 +266,10 @@ export default async function PlayerDetailPage({ params }: PageProps) {
 
         <div className="mt-10">
           <UpgradeCTA description="Courtside members get full PULSE archives, matchup projections against any player, and AI scouting reports down to the ITF level." />
+        </div>
+
+        <div className="mt-8">
+          <TennisGearCard playerName={player.name} playstyle={player.playstyle} />
         </div>
       </section>
     </div>
